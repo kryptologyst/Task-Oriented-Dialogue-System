@@ -1,0 +1,24 @@
+dialogue:
+  max_turns: 20
+  timeout_minutes: 30
+  required_slots: ["from", "to", "date", "passengers"]
+  confidence_threshold: 0.7
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/dialogue_system.log"
+
+ui:
+  title: "Flight Booking Assistant"
+  theme: "light"
+  show_debug_info: false
+
+database:
+  type: "sqlite"
+  path: "data/bookings.db"
+
+nlp:
+  model_name: "distilbert-base-uncased"
+  max_length: 512
+  batch_size: 16
